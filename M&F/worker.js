@@ -1095,6 +1095,8 @@ h1{font-size:20px;margin:0;letter-spacing:.4px}
 h1 b{background:linear-gradient(90deg,#ff6a55,#ff2a2a);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{color:var(--mut);font-size:12px;margin:0}
 .pill{display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border-radius:99px;font-size:11.5px;color:#ffc9c2;background:rgba(255,255,255,.05);border:1px solid rgba(255,120,110,.22);margin-top:6px}
+.tg{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:99px;font-size:12px;font-weight:700;color:#fff;text-decoration:none;background:linear-gradient(135deg,#ff4a3a,#c4161c);border:1px solid rgba(255,140,120,.4);box-shadow:0 8px 22px -8px rgba(255,40,40,.7);white-space:nowrap;flex:none}
+.tg:active{transform:scale(.96)}
 .pill i{width:7px;height:7px;border-radius:50%;background:#ff4a3a;box-shadow:0 0 10px #ff4a3a;animation:pulse 2.4s var(--soft) infinite}
 @keyframes pulse{50%{opacity:.3}}
 
@@ -1175,7 +1177,7 @@ html.low section::before{animation-play-state:running!important}
 <canvas id="net" aria-hidden="true"></canvas><div class="embers" id="embers" aria-hidden="true"></div>
 <header><div class="logo"><img src="/logo.svg" alt="M&amp;F"></div>
 <div><h1>M&amp;F <b>PANEL</b></h1><p class="sub">مدیریت کاربران و نودهای اتصال</p></div>
-<div style="flex:1"></div><span class="pill"><i></i>آنلاین</span><button id="bbk" title="دریافت فایل بکاپ JSON">بکاپ</button><button id="brs" title="بازیابی از فایل بکاپ">بازیابی</button><input id="bfile" type="file" accept="application/json,.json" style="display:none"><button id="blo" title="پایان نشست">خروج</button></header>
+<a class="tg" href="https://t.me/M_Fpanel" target="_blank" rel="noopener noreferrer" title="کانال تلگرام M&amp;F Panel"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.7 19.5c-.2 1-.9 1.3-1.7.8l-4.8-3.6-2.3 2.2c-.3.3-.5.5-1 .5l.4-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.6 13 1.9 11.5c-1-.3-1-1 .2-1.5L20.4 3c.9-.3 1.7.2 1.5 1.3z"/></svg>کانال تلگرام</a><div style="flex:1"></div><span class="pill"><i></i>آنلاین</span><button id="bbk" title="دریافت فایل بکاپ JSON">بکاپ</button><button id="brs" title="بازیابی از فایل بکاپ">بازیابی</button><input id="bfile" type="file" accept="application/json,.json" style="display:none"><button id="blo" title="پایان نشست">خروج</button></header>
 
 <div class="stats">
 <div class="stat"><b id="sU">-</b><span>کل کاربران</span></div>
