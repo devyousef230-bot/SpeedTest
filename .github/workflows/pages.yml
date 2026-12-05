@@ -45,19 +45,37 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+      
       - name: Verify published Worker URL
         env:
           SITE_URL: ${{ steps.deployment.outputs.page_url }}
         run: |
           set -euo pipefail
           SITE_URL="${SITE_URL%/}"
-          echo "Checking ${SITE_URL}/M%26F/worker.js"
+
+          echo "Checking published Worker content..."
           curl --fail --location --retry 8 --retry-delay 5 --retry-all-errors \
             --output /tmp/published-worker.js \
-            --write-out "HTTP %{http_code}\n" \
-            "${SITE_URL}/M%26F/worker.js"
+            "${SITE_URL}/M%26F/worker.js?v=${GITHUB_SHA}"
+
           test -s /tmp/published-worker.js
-          echo "Worker asset is publicly reachable at the configured path."
-          curl --fail --location --retry 8 --retry-delay 5 --retry-all-errors --output /tmp/deployer.html "${SITE_URL}/"
+
+          SOURCE_HASH=$(sha256sum "M&F/worker.js" | cut -d ' ' -f1)
+          PUBLISHED_HASH=$(sha256sum /tmp/published-worker.js | cut -d ' ' -f1)
+
+          echo "Source:    ${SOURCE_HASH}"
+          echo "Published: ${PUBLISHED_HASH}"
+
+          if [ "$SOURCE_HASH" != "$PUBLISHED_HASH" ]; then
+            echo "::error::Published Worker does not match repository source."
+            exit 1
+          fi
+
+          echo "Worker content matches repository source."
+
+          curl --fail --location --retry 8 --retry-delay 5 --retry-all-errors \
+            --output /tmp/deployer.html "${SITE_URL}/"
+
           grep -Fq "const WORKER_SOURCE_URL=new URL('/SpeedTest/M%26F/worker.js',location.origin)" /tmp/deployer.html
-          echo "Canonical deployer page points to the published M%26F/worker.js asset."
+
+          echo "Deployer page verification passed."
