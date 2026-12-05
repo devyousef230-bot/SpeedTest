@@ -153,12 +153,12 @@ $('run').addEventListener('click',async()=>{
   step('source','running','در حال آماده‌سازی فایل Worker همراه پنل');
   let code='';
   try{
-   const sourceResponse=await fetch(WORKER_SOURCE_URL.href,{method:'GET',cache:'no-store',credentials:'same-origin'});
+   const sourceUrl=new URL(WORKER_SOURCE_URL.href);sourceUrl.searchParams.set('v',Date.now().toString());const sourceResponse=await fetch(sourceUrl.href,{method:'GET',cache:'no-store',credentials:'same-origin'});
    if(!sourceResponse.ok)throw new Error('دریافت worker.js ناموفق بود: HTTP '+sourceResponse.status);
    code=await sourceResponse.text();
    if(!code.trim())throw new Error('فایل worker.js خالی است.');
    step('source','done','فایل آماده شد · '+code.length+' کاراکتر');
-   log('فایل Worker از مسیر ثابت کنار پنل دریافت شد.');
+   const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(code));const sourceHash=[...new Uint8Array(digest)].map(x=>x.toString(16).padStart(2,'0')).join('');log('SHA-256 فایل دریافت‌شده: '+sourceHash);log('فایل Worker از مسیر ثابت کنار پنل دریافت شد.');
   }catch(sourceError){throw new Error('دریافت فایل Worker ناموفق بود: '+sourceError.message);}
   const existing=await request('/accounts/'+enc(accountId)+'/workers/scripts?per_page=100');if((existing.result||[]).some(x=>x.id===script)&&!$('overwrite').checked)throw new Error('Worker با این نام از قبل وجود دارد. برای جایگزینی کد آن، تأیید جایگزینی را فعال کنید.');
   step('worker','running','در حال آپلود کد و Bindingها');
