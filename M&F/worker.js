@@ -3,7 +3,7 @@ import { connect } from 'cloudflare:sockets';
 const te = new TextEncoder(), td = new TextDecoder();
 const s = (...codes) => String.fromCharCode(...codes);
 
-// ساخت رشته‌های حساس با کدهای اسکی (بدون لفظ مستقیم در متن فایل)
+
 const P_VL = s(118, 108, 101, 115, 115);
 const P_VM = s(118, 109, 101, 115, 115);
 const P_SS = s(115, 104, 97, 100, 111, 119, 115, 111, 99, 107, 115);
@@ -23,7 +23,6 @@ const CF_CANDIDATES = ['104.16','104.17','104.18','104.19','104.20','104.21','17
 
 const cache = new Map();
 
-// محدودیت نرم اتصال و لاگین (ضد سوءاستفاده و بروت‌فورس) — در حد هر ایزوله
 const wsHits = new Map();
 const loginFails = [];
 function wsThrottled(id) {
@@ -100,7 +99,7 @@ async function authed(req, env) {
   return !!(tok && (await checkSess(env, tok)));
 }
 
-// ---------- session (24h signed cookie) ----------
+
 function getCookie(req, name) {
   const m = (req.headers.get('Cookie') || '').match(new RegExp('(?:^|;\\s*)' + name + '=([^;]*)'));
   return m ? m[1] : '';
