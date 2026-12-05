@@ -3,7 +3,6 @@ import { connect } from 'cloudflare:sockets';
 const te = new TextEncoder(), td = new TextDecoder();
 const s = (...codes) => String.fromCharCode(...codes);
 
-
 const P_VL = s(118, 108, 101, 115, 115);
 const P_VM = s(118, 109, 101, 115, 115);
 const P_SS = s(115, 104, 97, 100, 111, 119, 115, 111, 99, 107, 115);
