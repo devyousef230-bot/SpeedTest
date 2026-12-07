@@ -10,9 +10,29 @@ main{width:min(1000px,94%);margin:38px auto}.top{display:flex;justify-content:sp
 .pill,.status{display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:#0d1728}.status{border-radius:8px}.good{border-color:#1f7a61;color:#86efac}.bad{border-color:#9f3b51;color:#fecdd3}.hidden{display:none!important}
 h1{font-size:clamp(25px,4vw,36px);margin:0 0 8px}p{color:var(--muted);margin:0 0 20px}.layout{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel{background:linear-gradient(145deg,#102016,#0b130e);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 10px 35px #0005}.wide{grid-column:1/-1}.panel h2{font-size:17px;margin:0 0 12px}.field{margin:10px 0}.field label{display:block;margin-bottom:4px;font-weight:700}input,select{width:100%;border:1px solid var(--line);border-radius:8px;background:#07100a;color:var(--text);padding:10px 12px}input:focus,select:focus{outline:2px solid var(--green)}.hint{border-right:3px solid var(--green);background:#0b1a10;padding:8px 10px;color:var(--muted);font-size:13px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}button{border:1px solid #72ff36;border-radius:8px;background:linear-gradient(135deg,#9cff00,#39ff14);color:#071006;padding:9px 13px;font-weight:900;cursor:pointer}button.secondary{background:#1a2b20;border-color:#315d3c;color:#dfffe5}button.ghost{background:#0b1710;color:var(--green);border-color:#285b32}button:disabled{opacity:.55;cursor:not-allowed}.check{display:flex;align-items:flex-start;gap:8px}.check input{width:auto}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.step{display:flex;gap:8px;border:1px solid var(--line);border-radius:8px;padding:8px}.step i.dot{width:9px;height:9px;border-radius:50%;background:#64748b;flex:none;margin-top:8px}.step small{display:block;color:var(--muted)}.step.running i.dot{background:var(--amber)}.step.done i.dot{background:var(--green)}.step.error i.dot{background:var(--red)}.log{max-height:220px;overflow:auto;background:#061009;border:1px solid var(--line);border-radius:8px;padding:10px;color:var(--muted);font-size:13px}.worker-name-row{display:flex;gap:8px;align-items:stretch}.worker-name-row input{flex:1;min-width:0}.worker-name-row button{white-space:nowrap}.saved-account-row{display:flex;gap:8px;flex-wrap:wrap}.saved-account-row button{flex:1}.account-note{font-size:12px;color:var(--muted);margin-top:5px}.footer{color:var(--muted);font-size:12px;text-align:center;margin-top:18px}
 @media(max-width:720px){.layout{grid-template-columns:1fr}.wide{grid-column:auto}.top{align-items:flex-start;flex-direction:column}main{margin:24px auto}.steps{grid-template-columns:1fr}}
+
+#membershipGate{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(2,8,4,.96);backdrop-filter:blur(10px)}
+#membershipGate.hidden{display:none!important}.gate-card{width:min(480px,100%);background:linear-gradient(145deg,#102016,#0b130e);border:1px solid #285b32;border-radius:18px;padding:24px;box-shadow:0 20px 70px #000b}
+.gate-card h2{margin:0 0 8px;font-size:22px}.gate-card p{margin:0 0 14px}.gate-links{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}.gate-links a{display:block;text-align:center;padding:10px 8px;border:1px solid #315d3c;border-radius:9px;background:#0b1a10;color:var(--green);font-weight:850;text-decoration:none}
+.gate-card input{margin:8px 0}.gate-status{min-height:28px;margin-top:12px;color:var(--muted);font-size:13px}.gate-status.error{color:#fecdd3}.gate-status.success{color:#86efac}
+@media(max-width:420px){.gate-links{grid-template-columns:1fr}}
 </style>
 </head>
-<body><main>
+<body>
+<div id="membershipGate">
+ <div class="gate-card">
+  <h2>🔒 بررسی عضویت در کانال‌ها</h2>
+  <p>برای ورود به پنل، ابتدا عضو هر دو کانال زیر شو و سپس شناسهٔ تلگرام یا نام کاربری‌ات را وارد کن.</p>
+  <div class="gate-links">
+   <a href="https://t.me/M_Fpanel" target="_blank" rel="noopener noreferrer">عضویت در M&F Panel ↗</a>
+   <a href="https://t.me/peperouny_chanel" target="_blank" rel="noopener noreferrer">عضویت در Peperouny ↗</a>
+  </div>
+  <div class="field"><label for="membershipUser">شناسه عددی یا نام کاربری تلگرام</label><input id="membershipUser" type="text" autocomplete="username" placeholder="مثلاً 123456789 یا @username" dir="ltr"></div>
+  <button id="membershipCheck" type="button" style="width:100%">بررسی عضویت و ورود</button>
+  <div id="membershipStatus" class="gate-status" role="status" aria-live="polite"></div>
+ </div>
+</div>
+<main id="deployerMain" hidden>
 <div class="top"><div class="brand">M<span>&</span>F <span style="color:#eaffef">/ Cloudflare Deployer</span></div><div class="toplinks"><a href="https://t.me/M_Fpanel" target="_blank" rel="noopener noreferrer">کانال مالک ↗</a><span class="credit">Powered by <a href="https://t.me/peperouny_chanel" target="_blank" rel="noopener noreferrer">@peperouny_chanel</a></span></div></div>
 <h1>راه‌اندازی خودکار پنل M&F</h1>
 <p>ساخت یا استفادهٔ مجدد از KV، ساخت Worker از فایل worker.js، اتصال DB و تنظیم اطلاعات ورود و متغیرها.</p>
@@ -75,7 +95,51 @@ const API=INSTALLER_URL+'/api/client/v4';
 const KV_TITLE='MF_PANEL_DB';
 const WORKER_SOURCE_URL=new URL('/SpeedTest/M%26F/worker.js',location.origin);
 const SAVED_ACCOUNTS_KEY='mf_cloudflare_saved_accounts_v1';
+const MEMBERSHIP_API='https://tgbotglassbutton.jrqdkve5pb.workers.dev/api/membership/check';
+const MEMBERSHIP_STORAGE_KEY='mf_verified_telegram_identifier_v1';
 let token='',accountId='',namespaceId='',busy=false;
+const gate=$('membershipGate'),membershipInput=$('membershipUser'),membershipStatus=$('membershipStatus'),membershipButton=$('membershipCheck');
+function showGate(message,isError=true){
+ $('deployerMain').hidden=true;gate.classList.remove('hidden');
+ membershipStatus.textContent=message||'';membershipStatus.className='gate-status'+(message?(isError?' error':' success'):'');
+}
+function openDeployer(){
+ gate.classList.add('hidden');$('deployerMain').hidden=false;
+}
+async function verifyMembership(identifier,save){
+ const value=String(identifier||'').trim();
+ if(!value){showGate('شناسه عددی یا @username را وارد کن.');return false;}
+ membershipButton.disabled=true;membershipButton.textContent='در حال بررسی عضویت…';
+ membershipStatus.className='gate-status';membershipStatus.textContent='در حال ارتباط با ربات و بررسی هر دو کانال…';
+ try{
+  const response=await fetch(MEMBERSHIP_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({user:value}),cache:'no-store'});
+  const data=await response.json().catch(()=>({}));
+  if(response.ok&&data.allowed===true){
+   if(save)localStorage.setItem(MEMBERSHIP_STORAGE_KEY,value);
+   membershipStatus.textContent='عضویت هر دو کانال تأیید شد.';
+   membershipStatus.className='gate-status success';
+   openDeployer();return true;
+  }
+  if(data.error==='username_not_seen'){
+   showGate('این @username هنوز توسط ربات شناسایی نشده؛ ابتدا ربات را Start کن یا شناسهٔ عددی را وارد کن.');
+  }else if(data.ok===false&&data.allowed===false){
+   showGate('داش لفت دادی .. توی چنلا جوین شو یا دوباره آیدی عددی رو وارد کن');
+  }else{
+   showGate(data.message||'بررسی عضویت انجام نشد. کمی بعد دوباره تلاش کن.');
+  }
+  return false;
+ }catch(error){
+  showGate('ارتباط با ربات برقرار نشد. لطفاً بعداً دوباره تلاش کن.');
+  return false;
+ }finally{
+  membershipButton.disabled=false;membershipButton.textContent='بررسی عضویت و ورود';
+ }
+}
+membershipButton.addEventListener('click',()=>verifyMembership(membershipInput.value,true));
+membershipInput.addEventListener('keydown',event=>{if(event.key==='Enter')verifyMembership(membershipInput.value,true);});
+const savedMembership=localStorage.getItem(MEMBERSHIP_STORAGE_KEY);
+if(savedMembership){membershipInput.value=savedMembership;verifyMembership(savedMembership,false);}
+else{showGate('');}
 function readSavedAccounts(){try{const v=JSON.parse(localStorage.getItem(SAVED_ACCOUNTS_KEY)||'[]');return Array.isArray(v)?v.filter(x=>x&&x.id&&x.token):[];}catch(e){return [];}}
 function writeSavedAccounts(items){localStorage.setItem(SAVED_ACCOUNTS_KEY,JSON.stringify(items));}
 function renderSavedAccounts(selectedId=''){
