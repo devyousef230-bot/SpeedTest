@@ -79,6 +79,7 @@ h1{font-size:clamp(25px,4vw,36px);margin:0 0 8px}p{color:var(--muted);margin:0 0
 const $=id=>document.getElementById(id);
 const INSTALLER_URL='https://speedtest.jrqdkve5pb.workers.dev';
 const API=INSTALLER_URL+'/api/client/v4';
+let token='', accountId='', namespaceId='', busy=false;
 const KV_TITLE='MF_PANEL_DB';
 const WORKER_SOURCE_URL=new URL('/SpeedTest/M%26F/worker.js',location.origin);
 const SAVED_ACCOUNTS_KEY='mf_cloudflare_saved_accounts_v1';
