@@ -1416,3 +1416,4 @@ if(D.exp){var el2=document.getElementById('upd');if(el2)el2.textContent=new Date
 try{if(D.exp){var e=new Date(D.exp),t=document.getElementById('expt');t.textContent=e.toLocaleDateString('fa-IR')+' '+e.toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'})}}catch(e){}
 </script></body></html>`;
 }
+
