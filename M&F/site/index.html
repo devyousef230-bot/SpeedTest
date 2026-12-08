@@ -82,7 +82,7 @@ const API=INSTALLER_URL+'/api/client/v4';
 const KV_TITLE='MF_PANEL_DB';
 const WORKER_SOURCE_URL=new URL('/SpeedTest/M%26F/worker.js',location.origin);
 const SAVED_ACCOUNTS_KEY='mf_cloudflare_saved_accounts_v1';
-openDeployer();\nfunction readSavedAccounts(){try{const v=JSON.parse(localStorage.getItem(SAVED_ACCOUNTS_KEY)||'[]');return Array.isArray(v)?v.filter(x=>x&&x.id&&x.token):[];}catch(e){return [];}}
+function readSavedAccounts(){try{const v=JSON.parse(localStorage.getItem(SAVED_ACCOUNTS_KEY)||'[]');return Array.isArray(v)?v.filter(x=>x&&x.id&&x.token):[];}catch(e){return [];}}
 function writeSavedAccounts(items){localStorage.setItem(SAVED_ACCOUNTS_KEY,JSON.stringify(items));}
 function renderSavedAccounts(selectedId=''){
  const select=$('savedAccounts'),items=readSavedAccounts();select.innerHTML='';
