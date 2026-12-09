@@ -1,0 +1,8 @@
+# Local development only. Never commit real credentials.
+# SECRET: 32 hexadecimal characters (or "dd" + 32 hex characters).
+SECRET=
+# Private dashboard URL path segment.
+ADMIN=
+# Optional global traffic cap in GiB; 0 disables it.
+MAX_TRAFFIC_GB=0
+MAX_DIALS=45
