@@ -1221,7 +1221,8 @@ function SUB_PAGE(d) {
 <style>
 :root{--bg:#070508;--card:#140d10;--red:#ff3b30;--red2:#c1121f;--tx:#f4eded;--mut:#a39498;--ok:#34c759;--line:rgba(255,100,90,.16)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;min-height:100svh;background:radial-gradient(70% 40% at 50% -10%,rgba(255,59,48,.12),transparent 70%),var(--bg);color:var(--tx);font-family:Tahoma,"Segoe UI",system-ui,sans-serif;display:flex;justify-content:center;padding:18px 14px 40px}
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800;900&display=swap');
+body{margin:0;min-height:100svh;background:radial-gradient(70% 40% at 50% -10%,rgba(255,59,48,.12),transparent 70%),var(--bg);color:var(--tx);font-family:'Vazirmatn',sans-serif;display:flex;justify-content:center;padding:18px 14px 40px}
 .w{width:100%;max-width:430px;display:flex;flex-direction:column;gap:14px}
 .h{display:flex;align-items:center;gap:10px;padding:4px 2px}
 .h img{width:34px;height:34px}
