@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "peperouny-proxy",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-09",
+  "workers_dev": true,
+  "durable_objects": {
+    "bindings": [
+      { "name": "TRAFFIC_QUOTA", "class_name": "TrafficQuota" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["TrafficQuota"] }
+  ],
+  "vars": {
+    "MAX_DIALS": "45",
+    "MAX_TRAFFIC_GB": "0"
+  }
+}
