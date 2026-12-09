@@ -72,7 +72,22 @@ jobs:
             exit 1
           fi
 
-          echo "Worker content matches repository source."
+          echo "M&F Worker content matches repository source."
+
+          echo "Checking published TWPP Worker content..."
+          curl --fail --location --retry 8 --retry-delay 5 --retry-all-errors \
+            --output /tmp/published-twpp-worker.js \
+            "${SITE_URL}/TWPP/worker.js?v=${GITHUB_SHA}"
+          test -s /tmp/published-twpp-worker.js
+          TWPP_SOURCE_HASH=$(sha256sum "TWPP/worker.js" | cut -d ' ' -f1)
+          TWPP_PUBLISHED_HASH=$(sha256sum /tmp/published-twpp-worker.js | cut -d ' ' -f1)
+          echo "TWPP source:    ${TWPP_SOURCE_HASH}"
+          echo "TWPP published: ${TWPP_PUBLISHED_HASH}"
+          if [ "$TWPP_SOURCE_HASH" != "$TWPP_PUBLISHED_HASH" ]; then
+            echo "::error::Published TWPP Worker does not match repository source."
+            exit 1
+          fi
+          echo "TWPP Worker content matches repository source."
 
           curl --fail --location --retry 8 --retry-delay 5 --retry-all-errors \
             --output /tmp/deployer.html "${SITE_URL}/"
